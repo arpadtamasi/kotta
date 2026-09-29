@@ -2,7 +2,7 @@
 
 ### Requirement: Approval lands the model; archive closes the change when its work is done
 <!-- kotta: BR-01m3mbeerv8n2pbne4dbcdwdf2 -->
-A change SHALL move in one order: plan, approve, implement, archive. `kotta approve <change> --by <who>` SHALL record the human's yes and, in the same step, land exactly the approved delta in the accepted specification and regenerate the narrative of every capability it touches; it SHALL run every check of the landing before it writes anything, the receipt included, and SHALL record in the receipt when the model landed (`landed_at`). The change SHALL stay open in `openspec/changes/<change>/`, with its proposal, design and tasks, while it is implemented. Its model MAY change after approval and before it is archived: planned again and approved again, the new yes SHALL land only the difference and replace the receipt; approving again a delta that already landed SHALL land nothing and say so. `kotta archive <change>` SHALL only close the change, moving it to `openspec/changes/archive/<date>-<change>/`, and SHALL NOT write the accepted specification or the narrative; it SHALL refuse a change that was never approved, and SHALL warn, and not refuse, when `model/` changed after the last yes, naming what did not land. Archived means done, as in OpenSpec.
+A change SHALL move in one order: plan, approve, implement, archive. `kotta approve <change> --by <who>` SHALL record the human's yes and, in the same step, land exactly the approved delta in the accepted specification and regenerate the narrative of every capability it touches; it SHALL run every check of the landing before it writes anything, the receipt included, and SHALL record in the receipt when the model landed (`landed_at`) and what each landed node was. The change SHALL stay open in `openspec/changes/<change>/`, with its proposal, design and tasks, while it is implemented. Its model MAY change after approval and before it is archived: planned again and approved again, the new yes SHALL land only the difference and replace the receipt; approving again a delta that already landed SHALL land nothing and say so. A re-approval SHALL refuse, naming each node, when an accepted node it would overwrite or remove changed in the accepted specification since the previous landing; a node the delta removes that is already gone is not an error. `kotta archive <change>` SHALL only close the change, moving it to `openspec/changes/archive/<date>-<change>/`, and SHALL NOT write the accepted specification or the narrative; it SHALL refuse a change that was never approved, and a change whose `model/` changed after the last yes, naming what never got a yes: the remedy is to plan and approve again. Archived means done, as in OpenSpec.
 
 #### Scenario: Approval lands the model and leaves the change open
 <!-- kotta: EX-01m3mbefavz9dpkjh60w91vxp2 -->
@@ -16,40 +16,30 @@ A change SHALL move in one order: plan, approve, implement, archive. `kotta appr
 - **WHEN** The agent changes that rule in the change's `model/`, runs `kotta plan add-filtered-export`, puts the difference to the operator, and on a yes runs `kotta approve add-filtered-export --by rp` again.
 - **THEN** The planning report shows only the changed rule as the delta, and the approval lands only it; the receipt is replaced by the new yes and its landing time. Had the agent run `kotta approve` again with nothing changed, nothing would have landed and the command would have said the model already landed.
 
+#### Scenario: A re-approval does not overwrite a node edited since the landing
+<!-- kotta: EX-01m3nxdqdjykq35tm80pag03vz -->
+- **GIVEN** "Add filtered export", approved and landed. Since then someone edited the accepted rule *Exports are CSV only* directly in the specification, and the change's model now changes the same rule again. The change also removes a node that someone has already deleted.
+- **WHEN** After a new yes, the agent runs `kotta approve add-filtered-export --by rp`.
+- **THEN** Nothing is written. The approval refuses, naming *Exports are CSV only* as changed in the accepted specification since the previous landing, so neither edit is silently lost. The already-deleted node is not mentioned as an error: once the conflict is resolved and the change approved again, its removal is simply already done.
+
 #### Scenario: Archive moves a finished change and refuses one never approved
 <!-- kotta: EX-01m3mbefpkt27hq4g2w0fyhcbs -->
 - **GIVEN** "Add filtered export", approved and landed, whose code cites the landed nodes and whose `tasks.md` has every item ticked. Beside it, "Rename the report menu", planned but never approved.
 - **WHEN** The agent runs `kotta archive add-filtered-export`, then `kotta archive rename-the-report-menu`.
-- **THEN** "Add filtered export" moves to `openspec/changes/archive/<date>-add-filtered-export/`, with no warning; the accepted specification and the narrative are not touched. "Rename the report menu" is refused, named as never approved, and stays where it was.
+- **THEN** "Add filtered export" moves to `openspec/changes/archive/<date>-add-filtered-export/` without asking anything; the accepted specification and the narrative are not touched. "Rename the report menu" is refused, named as never approved, and stays where it was.
 
-#### Scenario: Archive names model changes that never got a yes
+#### Scenario: Archive refuses model changes that never got a yes
 <!-- kotta: EX-01m3mjz5rwr3xepnstecfyk08s -->
 - **GIVEN** "Add filtered export", approved and landed, after which someone edited one of its rules in `model/` and never planned or approved it again.
 - **WHEN** The agent runs `kotta archive add-filtered-export`.
-- **THEN** The change moves to the archive and the command exits zero. It warns that `model/` changed after the last yes and names the edited rule as not landed; the accepted specification still holds the approved version.
+- **THEN** Nothing moves. The command refuses, naming the edited rule as changed after the last yes, and says the remedy: plan the change again and put it to the human. The accepted specification still holds the approved version.
 
-### Requirement: Archiving a change with unfinished tasks warns and archives
+### Requirement: Archiving a change with unfinished tasks asks the human first
 <!-- kotta: BR-01m3mbeez6wc8sz1kggmpacn63 -->
-When a change is archived, Kotta SHALL read the change's `tasks.md` and, for every item still unticked (`- [ ]`), SHALL name it in a warning (`UNFINISHED_TASKS`), as the file writes it, and SHALL list the same items in one field of the `--json` result (`unfinishedTasks`). It SHALL NOT refuse, ask or wait because of them: the change is archived and the command exits zero. A change without `tasks.md`, or with every item ticked, is archived without this warning.
+When a change is archived, Kotta SHALL read the change's `tasks.md`. If any item is still unticked (`- [ ]`), `kotta archive` SHALL refuse, naming every such item as the file writes it (`UNFINISHED_TASKS`, and `unfinishedTasks` in the `--json` result), unless the human's explicit yes to archiving it unfinished is given with `--unfinished --by <who>`. An agent SHALL pass `--unfinished` only after it has put the question to the human in the conversation — which change, which items are open, in plain words — and heard an explicit yes to it; silence, a yes to a different question, an earlier unrelated yes or the agent's own judgement is a no. The yes SHALL be recorded in the change's `approval.yaml` (`archived_unfinished`: who, when, and the items). A change without `tasks.md`, or with every item ticked, SHALL be archived without asking.
 
-#### Scenario: Unticked tasks are named when the change is archived
+#### Scenario: Unticked tasks stop the archive until the human says yes
 <!-- kotta: EX-01m3mbefwhb168hc5rkbyjwwev -->
-- **GIVEN** "Add filtered export", approved and landed, whose `tasks.md` still reads `- [ ] 2.1 Export only the filtered rows` among ticked items — as it would if an agent archived it right after approving it.
-- **WHEN** The agent runs `kotta archive add-filtered-export --json`.
-- **THEN** The change moves to the archive and the command exits zero. It warns `UNFINISHED_TASKS`, naming `2.1 Export only the filtered rows`, and the JSON result carries the item in `unfinishedTasks`. Nothing is asked and nothing refused; the human, reading the warning, can move the change back or finish the work.
-
-### Requirement: Every surface tells the change in one order
-<!-- kotta: BR-01m3mbef4xp0dfwhnawn7e29c5 -->
-Every surface Kotta ships that describes how a change moves — the rules file it writes into a project, the `plan-change` skill, the guides under `docs/`, the README and the public page — SHALL describe it in one order: propose the change; plan it (the model delta with its provenance, measured by `kotta plan`); approve it (the one gate: the human's yes, recorded by `kotta approve`, which lands the model); implement it (with OpenSpec's apply or by hand; the code cites the landed nodes' ids, and the agent says when the code runs ahead of the specification); archive it (`kotta archive`, which closes the change and names unfinished tasks). A surface MAY leave steps out; it SHALL NOT put them in another order.
-
-#### Scenario: The public page tells the flow in the product's order
-<!-- kotta: EX-01m3mbeg2azzcpzkxtk14yg4vk -->
-- **GIVEN** A developer on the public Kotta page who reads how one change moves and then the quickstart.
-- **WHEN** They read the workflow section and the quickstart block.
-- **THEN** The workflow section names the steps in one order — propose, plan, approve, implement, archive — where approving says the yes lands the model, implementing says the code cites the landed nodes and the agent says when the code runs ahead of the specification, and archiving says it closes the change and names unfinished tasks. The quickstart lists the commands in the same order: `kotta plan`, `kotta approve`, the implementation, `kotta archive`. Nothing on the page puts archiving before implementing, and none of the pre-1.0 process vocabulary appears. The page keeps its keyboard access, its JavaScript-free readability and its freedom from serious or critical accessibility violations.
-
-#### Scenario: The rules file, the skill and the guide agree on the order
-<!-- kotta: EX-01m3mbeg8bb2055byxa5sghn2h -->
-- **GIVEN** A project where `kotta sync` installed the rules file and the planning skill, and a newcomer who follows the getting-started guide.
-- **WHEN** An agent reads the rules file and the planning skill after the human's yes, and the newcomer reads the guide's last steps.
-- **THEN** All three say the same thing: the approval has landed the model; implement citing the landed nodes; archive the change when its tasks are done. None tells the agent to archive right after approving, and none presents archiving as anything but the end of the change.
+- **GIVEN** "Add filtered export", approved and landed, whose `tasks.md` still reads `- [ ] 2.1 Export only the filtered rows` — as it would if an agent archived it right after approving it.
+- **WHEN** The agent runs `kotta archive add-filtered-export`.
+- **THEN** Nothing moves. The command refuses with `UNFINISHED_TASKS`, naming `2.1 Export only the filtered rows`. The agent asks the operator: "'Add filtered export' still has one open task — exporting only the filtered rows. Archive it as done anyway? Yes or no." Only on an explicit yes does it run `kotta archive add-filtered-export --unfinished --by rp`; the change moves to the archive and its `approval.yaml` records who allowed it, when, and the open item. On a no, or silence, the change stays open.

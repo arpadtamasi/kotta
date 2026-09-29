@@ -26,4 +26,4 @@ The agent runs `kotta archive add-filtered-export`, then `kotta archive rename-t
 
 ## Then
 
-"Add filtered export" moves to `openspec/changes/archive/<date>-add-filtered-export/`, with no warning; the accepted specification and the narrative are not touched. "Rename the report menu" is refused, named as never approved, and stays where it was.
+"Add filtered export" moves to `openspec/changes/archive/<date>-add-filtered-export/` without asking anything; the accepted specification and the narrative are not touched. "Rename the report menu" is refused, named as never approved, and stays where it was.

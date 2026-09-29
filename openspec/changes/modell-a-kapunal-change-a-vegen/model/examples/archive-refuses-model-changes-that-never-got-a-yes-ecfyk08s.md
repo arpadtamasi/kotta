@@ -1,7 +1,7 @@
 ---
 id: EX-01m3mjz5rwr3xepnstecfyk08s
 form: example
-title: "Archive names model changes that never got a yes"
+title: "Archive refuses model changes that never got a yes"
 capability: planning-phase
 subjects:
   - BR-01m3mbeerv8n2pbne4dbcdwdf2
@@ -12,9 +12,9 @@ provenance:
     - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-28"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
-  inferred: "The operator said archive refuses only a change never approved. What archive does when model/ changed after the last yes — a warning naming what did not land, not a refusal — is the agent's."
+  inferred: "The operator said archive refuses a change never approved. Refusing, too, a change whose model/ changed after the last yes — naming what never got one — keeps the stale-approval check the old archive had; that is the agent's."
 ---
-# Archive names model changes that never got a yes
+# Archive refuses model changes that never got a yes
 
 ## Given
 
@@ -26,4 +26,4 @@ The agent runs `kotta archive add-filtered-export`.
 
 ## Then
 
-The change moves to the archive and the command exits zero. It warns that `model/` changed after the last yes and names the edited rule as not landed; the accepted specification still holds the approved version.
+Nothing moves. The command refuses, naming the edited rule as changed after the last yes, and says the remedy: plan the change again and put it to the human. The accepted specification still holds the approved version.

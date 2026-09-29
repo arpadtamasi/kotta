@@ -31,29 +31,38 @@ Az operátor döntése (chat, 2026-09-28): „ok — plan → approve → implem
 
 - **A jóváhagyás landolja a modellt.** A `kotta approve <change> --by <ki>` rögzíti az igent, és
   ugyanabban a lépésben bevezeti a deltát a `.kotta/spec/`-be és újragenerálja a narratívát. A
-  nyugta (`approval.yaml`) rögzíti, mikor landolt. A change nyitva marad a `tasks.md`-jével.
+  nyugta (`approval.yaml`) rögzíti, mikor landolt és mi landolt. A change nyitva marad a
+  `tasks.md`-jével.
 - **Az implementáció nem Kotta-parancs**: OpenSpec apply vagy kézzel; a kód a node-azonosítókat
   idézi; a 7. szabály változatlan.
 - **A modell változhat jóváhagyás után, archiválás előtt**, ugyanabban a change-ben: új terv, új
-  igen, és az `approve` csak a különbséget landolja.
+  igen, és az `approve` csak a különbséget landolja. Elutasít, ha egy felülírandó elfogadott node-ot
+  azóta közvetlenül átírtak a specifikációban; egy már törölt node törlése nem hiba.
 - **Az archive csak lezár.** A `kotta archive <change>` átmozgatja a change-et az archívumba; a
-  specifikációhoz nem nyúl. Csak akkor utasít el, ha a change-et soha nem hagyták jóvá. A
-  kipipálatlan feladatokat figyelmeztetésben megnevezi (`UNFINISHED_TASKS`, `--json` alatt
-  `unfinishedTasks`), a kilépési kód nulla. „Archiválva" = kész, mint az OpenSpecben.
-- **Egy sorrend mindenütt:** a skill, a `templates/AGENTS.md` négy réteges bekezdése, a
-  `docs/getting-started.md`, `docs/planning-phase.md`, `docs/openspec.md`, `docs/cli.md`, a README
-  és a nyilvános oldal (munkafolyamat-szakasz és quickstart): javaslat → tervezés → jóváhagyás →
-  implementáció → archiválás.
+  specifikációhoz nem nyúl. Elutasít, ha a change-et soha nem hagyták jóvá, vagy ha a `model/` a
+  legutóbbi igen óta változott. „Archiválva" = kész, mint az OpenSpecben.
+- **Befejezetlen munka archiválása az ember igenjéhez kötött** (operátor, 2026-09-29: „igen"). Ha a
+  `tasks.md`-ben kipipálatlan tétel van, az archive elutasít és megnevezi őket (`UNFINISHED_TASKS`,
+  `unfinishedTasks`), hacsak az ember kifejezett igenjét nem adják át: `--unfinished --by <ki>`,
+  amit az ügynök csak azután adhat, hogy a chatben megkérdezte és igent hallott. Az igen a change
+  `approval.yaml`-jébe kerül (`archived_unfinished`).
+- **A `kotta gap` tudja, mi van folyamatban.** Egy nyitott, jóváhagyott change által landolt,
+  bizonyíték nélküli node `in-progress` állapotú (a change nevével), nem hiányzó ígéret, és nem
+  teszi nem-nullává a kilépési kódot. Archiválás után a szokásos szabály érvényes.
+- **Egy sorrend mindenütt** (dokumentációs munka, nem modell-szabály): a skill, a
+  `templates/AGENTS.md`, a `docs/`, a README és a nyilvános oldal: javaslat → tervezés →
+  jóváhagyás → implementáció → archiválás.
 
 ## Capabilities
 
 ### Modified Capabilities
-- `planning-phase`: a landolás a jóváhagyáshoz kerül, az archiválás csak lezár és figyelmeztet a
-  nyitott feladatokra; minden felület egy sorrendet mond.
+- `planning-phase`: a landolás a jóváhagyáshoz kerül, az archiválás csak lezár, befejezetlen munkát
+  csak az ember igenjével.
+- `evidence`: a nyitott, jóváhagyott change node-jai folyamatban vannak.
 
 ## Impact
 
-- `src/commands/approve.ts`, `src/commands/archive.ts`, `src/commands/plan.ts`, tesztek.
+- `src/commands/approve.ts`, `src/commands/archive.ts`, `src/commands/plan.ts`, `src/commands/gap.ts`, tesztek.
 - `skills/plan-change/SKILL.md`, `templates/AGENTS.md` (és a generált `.kotta/AGENTS.md`),
   `docs/getting-started.md`, `docs/planning-phase.md`, `docs/openspec.md`, `docs/cli.md`,
   `docs/agents.md`, `README.md`.
