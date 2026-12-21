@@ -7,7 +7,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-proposed-human-approved
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · Why"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · Why"
     - "chat with the operator, 2026-09-28"
     - "src/commands/archive.ts · archiveChange"
     - "src/commands/approve.ts · approveChange"

@@ -7,7 +7,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-proposed-human-approved
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-29"
   quote: "rp, 2026-09-29, chat: „igen” — to: if tasks are unticked, should closing the change ask the human for permission?"
   inferred: "The operator answered yes to asking before archiving unfinished work. The flag (--unfinished --by), the record in approval.yaml, and counting '- [ ]' lines as OpenSpec does are the agent's."

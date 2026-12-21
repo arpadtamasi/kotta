@@ -9,7 +9,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-decided
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-28"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "The operator said archive refuses a change never approved. Refusing, too, a change whose model/ changed after the last yes — naming what never got one — keeps the stale-approval check the old archive had; that is the agent's."

@@ -9,8 +9,8 @@ provenance:
   level: partly-inferred
   decided_by: agent-decided
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "That the in-progress status ends with the archive is the agent's."
 ---

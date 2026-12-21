@@ -9,7 +9,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-proposed-human-approved
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-28"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "The operator approved that approve lands the model and the change stays open until archive. The export instance and the output wording are the agent's illustration."

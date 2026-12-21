@@ -9,7 +9,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-decided
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-28"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "Detecting an accepted node edited directly since the previous landing, and treating an already-removed node as done, are the agent's."

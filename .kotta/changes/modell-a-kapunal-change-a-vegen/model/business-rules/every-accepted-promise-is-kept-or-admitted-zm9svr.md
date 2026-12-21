@@ -7,7 +7,7 @@ provenance:
   level: partly-inferred
   decided_by: agent-decided
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
     - "openspec/changes/bizonyitek-csak-kodbol/specs/evidence/spec.md · Requirement: Minden elfogadott ígéretről látszik, megépült-e"
     - "openspec/changes/bizonyitek-csak-kodbol/proposal.md · What Changes"
   quote: "Bizonyíték SHALL csak olyan fájl lehet, amely az ígéretet betartja vagy ellenőrzi — kód, teszt, parancsdefiníció —; a specifikáció és annak bármely másolata SHALL NOT bizonyítéknak számítani."

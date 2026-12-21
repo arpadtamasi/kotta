@@ -10,7 +10,7 @@ provenance:
   decided_by: agent-proposed-human-approved
   sources:
     - "CHANGELOG.md · 1.0.0-alpha.1 · Added · The planning phase and the one human gate"
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
     - "chat with the operator, 2026-09-28"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "The accepted example closed a task in review, a transition the release removed; the agent restated it for the planning gate, keeping who, when and on what basis, and the counter-cases. That the approval itself lands the delta, records when it landed and leaves the change open, and that archive only closes it, was chosen by the operator on 2026-09-28 in the change that separated landing the model from closing the change."

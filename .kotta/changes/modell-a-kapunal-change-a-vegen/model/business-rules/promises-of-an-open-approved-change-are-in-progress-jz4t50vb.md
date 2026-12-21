@@ -7,8 +7,8 @@ provenance:
   level: partly-inferred
   decided_by: agent-decided
   sources:
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
-    - "openspec/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/proposal.md · What Changes"
+    - ".kotta/changes/modell-a-kapunal-change-a-vegen/design.md · 5"
   quote: "rp, 2026-09-28, chat: plan, implement és ??? … ok — plan → approve → implement → archive"
   inferred: "The operator's order lands the model before the code is written. That kotta gap then reports those nodes as in progress, naming the change, and does not fail on them until the change is archived, is the agent's, from a critique of the change."
 ---
