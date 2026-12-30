@@ -39,7 +39,7 @@ The core lifecycle is `backlog → defined → active → review → done`. Obse
 - The board is a read-only local projection. Actions happen through calling-chat tools or the CLI.
 - Execution is isolated by claim, feature branch, and worktree. Parallel work uses separate worktrees.
 - Acceptance conditions must map to concrete, reproducible evidence before completion.
-- Kotta is local-first, MIT licensed, and requires no hosted account, database, or hidden state.
+- Kotta is local-first, licensed under MITNC-1.1 (source-available), and requires no hosted account, database, or hidden state.
 - The published npm package is `@arpadtamasi/kotta`; the `kotta` binary is the primary interface and `a-team` remains a compatibility alias.
 - Node.js 20 or newer and Git are required. Codex is the currently verified guided host; the CLI remains the portable recovery and automation surface.
 - The existing `.a-team/` workspace shape and pre-rename terminology remain supported through explicit compatibility and migration paths rather than silent rewriting.
