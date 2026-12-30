@@ -126,4 +126,10 @@ pre-release suffix (such as `1.0.0-alpha.1`) is published under the `next` dist-
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+This project is licensed under the MIT + No Capture License
+(MITNC-1.1).
+
+We support reciprocal access to AI research and development
+capabilities.
+
+See [LICENSE](LICENSE) for the full terms.

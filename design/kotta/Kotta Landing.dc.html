@@ -217,7 +217,7 @@ a:hover{color:#ec3013;border-bottom-color:#ec3013}
         </span>
         <span style="position:absolute;left:14px;top:15.5px;width:5px;height:5px;background:#ec3013"></span>
       </span>
-      <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.6">MIT licensed · no hosted account · no database · no hidden state</span>
+      <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;opacity:.6">MITNC-1.1 licensed · no hosted account · no database · no hidden state</span>
       <a href="https://github.com/arpadtamasi/kotta" style="margin-left:auto;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600">github.com/arpadtamasi/kotta ↗</a>
     </div>
   </div>
@@ -266,7 +266,7 @@ class Component extends DCLogic {
       installCmd:'npm install --global @arpadtamasi/kotta@0.1.2\nkotta --version\nnpx skills@1.5.20 add arpadtamasi/kotta\n\n# Inside an existing Git repository in Codex:\n/setup-kotta\n/define-ticket\n\nkotta ticket validate T-001\nkotta validate',
       checks:[{t:'kotta ticket validate completed'},{t:'kotta validate completed'}],
       ticketMd:'---\nid: T-001\ntitle: First controlled change\nstatus: backlog\ntypes: [feature]\nprofiles: []\npriority: medium\nrisk: low\ndepends_on: []\nblocks: []\n---\n# T-001 — First controlled change\n\n## Outcome\nThe requested behavior is observable.\n\n## Scope\nImplement one bounded product change.\n\n## Non-goals\nNo adjacent redesign.\n\n## Acceptance\n- The observable behavior passes.\n\n## Verification\n- Run the focused integration test.\n\n## Constraints\nPreserve existing lifecycle semantics.\n\n## Open decisions\nNone.\n\n## Execution notes\nReady for human review.',
-      claims:[{t:'MIT licensed'},{t:'No hosted account'},{t:'No database'},{t:'No hidden state'}]
+      claims:[{t:'MITNC-1.1 licensed'},{t:'No hosted account'},{t:'No database'},{t:'No hidden state'}]
     };
   }
 }
